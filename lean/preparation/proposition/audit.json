@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the range has one element. The factorial of zero and the second-kind Stirling number with both arguments zero are both one.",
+      "clause": "even-fubini-definition",
+      "conclusion": "The exclusive upper bound of the Lean range is one more than twice the index, so the integer sum is the finite sum in the source.",
+      "definitions": "The summand multiplies the factorial of the summation index by the second-kind Stirling number whose first argument is twice the sequence index.",
+      "dependencies": "Mathlib supplies natural factorial, second-kind Stirling numbers, and finite sums. The summand casts the two natural factors into the integers.",
+      "hypotheses": "The definition uses natural indices and integer-valued terms. The prime hypothesis applies when these terms are reduced for the period assertion.",
+      "nonvacuity": "The range always contains zero, including at the initial index, and the finite integer sum defines a value at every allowed index.",
+      "quantifiers": "The definition applies at every natural index. For each index the summation variable ranges from zero through twice that index, including both endpoints.",
+      "scope_and_credit": "The finite formula and the identification with the even entries of the Fubini sequence are recorded in the formula section of Paul D. Hanna’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the prime two, one is the sole nonzero square, so the cardinality used in the proposition is one.",
+      "clause": "prime-modulus-and-square-count",
+      "conclusion": "The cardinality gives the source’s prime-dependent proposed length, and the integer cast represents the sequence in the same residue ring.",
+      "definitions": "The proposed period counts distinct residue values that are nonzero and admit a square root. The subtype counts each qualifying value once.",
+      "dependencies": "The target uses natural primality, residues, the square predicate and natural cardinality from Mathlib.",
+      "hypotheses": "Primality of the natural modulus provides the prime field represented by the residue ring. The source imposes no additional restriction on the modulus.",
+      "nonvacuity": "Every prime modulus admits the nonzero square one. The count is finite and its positivity is among the proposition’s conclusions.",
+      "quantifiers": "The source ranges over every positive index in the enumeration of primes. Lean ranges over every natural number that satisfies primality.",
+      "scope_and_credit": "Federico Provvedi’s second conjecture supplies the prime-modulus clause independently of the preceding general-modulus assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length is one at prime two, so even the smallest modulus has a strictly positive proposed shift.",
+      "clause": "positive-candidate-period",
+      "conclusion": "Lean places zero strictly below the square count as the first conjunct. This makes the proposed shift eligible for least positive period.",
+      "definitions": "The local period value is the cardinality of the nonzero squares modulo the given prime.",
+      "dependencies": "The argument is stated using natural-number order and the cardinality of the finite residue subtype.",
+      "hypotheses": "The enclosing prime implication supplies the modulus hypothesis. Positivity of the length follows as part of the requested assertion.",
+      "nonvacuity": "The square one belongs to the counted subtype at each prime, providing a witness to its nonemptiness.",
+      "quantifiers": "The positivity conjunct is required separately for the length assigned to each natural prime.",
+      "scope_and_credit": "The positive length is part of the exact period claimed in Provvedi’s prime-modulus conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first Lean argument is zero and corresponds to source index one. The congruence includes this first positive index.",
+      "clause": "periodicity-on-positive-indices",
+      "conclusion": "Shifting the Lean argument by the square count and then taking its successor adds that count to the corresponding source index, so the conjunct is the required congruence at every positive index.",
+      "definitions": "The sequence in Lean evaluates the integer term at the successor of its natural argument and casts the value into residues modulo the given prime.",
+      "dependencies": "Mathlib supplies function periodicity and the cast from integers into the modular residue ring.",
+      "hypotheses": "The modulus is prime and the period in this conjunct is the square count. Equality of residues states the source congruence.",
+      "nonvacuity": "The positive index domain contains one, and the positivity and periodicity conjuncts together establish an admissible shift for the comparison.",
+      "quantifiers": "Function periodicity quantifies over every natural argument. Adding one sends these arguments bijectively to all positive source indices.",
+      "scope_and_credit": "Provvedi’s worked example at modulus twenty-three specifies positive indices for the prime-modulus period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the comparison, and a shift equal to the square count is allowed, including when the count is one.",
+      "clause": "minimality-among-positive-periods",
+      "conclusion": "The inequality places the fixed square count below or equal to the arbitrary eligible shift. The preceding period conjunct attains this lower bound.",
+      "definitions": "An eligible shift is a positive natural number for which the same function on shifted indices satisfies the periodicity predicate.",
+      "dependencies": "The comparison uses natural-number order and the same Mathlib periodicity predicate used to establish the candidate period.",
+      "hypotheses": "The comparison assumes positivity and periodicity for the arbitrary shift. The first two conjuncts establish these properties for the specified length.",
+      "nonvacuity": "The first two conjuncts supply the square count itself as an eligible shift, so the comparison establishes an attained minimum.",
+      "quantifiers": "The comparison applies to every natural shift that is strictly positive and preserves the residue sequence at every positive source index.",
+      "scope_and_credit": "Provvedi’s identification of the period length is formalized as the least positive shift on the positive-index sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two boundaries are the smallest prime modulus, which is two, and the first periodicity index, which is one in the original sequence.",
+      "clause": "boundary-conventions",
+      "conclusion": "The target covers prime two, defines the same zero-index term as the source, and states periodicity for the successor-indexed sequence.",
+      "definitions": "The defining Stirling number at two zero arguments is one. At zero the finite Fubini sum consequently has the single value one.",
+      "dependencies": "Mathlib provides the standard factorial and Stirling functions and the natural successor used to express the positive-index domain.",
+      "hypotheses": "Natural primality admits two. The zero-index value follows from the standard definitions already used by the target.",
+      "nonvacuity": "Prime two instantiates the prime quantification, and the Lean term at natural argument zero instantiates the first positive source index.",
+      "quantifiers": "The modulus quantifier includes the first prime, and the sequence definition includes zero even though the periodicity starts at one.",
+      "scope_and_credit": "The finite definition begins at zero in the OEIS entry. Provvedi’s prime example places the periodic part at positive indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "548359322e18b837a57f693087eb13cd37c5db7355747b1e61e0ce645db93ac3",
+  "repository": "lean4human/L4H-20261210-163048-F791-provvedi-even-fubini-least-prime-period",
+  "reviewer_operation": "site-review-4Kf4IrU8QDlyRDgkzxPeoEgjsRvJXAQB4N2GVNBu2_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Provvedi’s dated comments in OEIS A249938 assert that the length at every prime is the number of nonzero quadratic residues. The worked example modulo twenty-three gives the positive-index domain and identifies an eleven-term period. The formula section defines the even-indexed Fubini terms at every nonnegative index. The frozen target retains all primes including two, uses the same square count, requires that count to be a positive period on the positive indices, and bounds every other positive period from below by that count. The general-modulus clause and the first conjecture on consecutive differences are independently located in the same comments.",
+  "source_digest": "2351ea3543d06b7208f4e5f170da39e8c54f034d659dafe52e3748f790b036e6",
+  "target_id": "proposition"
+}
