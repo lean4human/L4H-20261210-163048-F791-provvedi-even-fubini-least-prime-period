@@ -24,6 +24,30 @@
           "value": "这条猜想用素数域中非零平方元的个数给出确切周期。对奇素数，周期为该素数减一后的一半。对素数二，周期为一。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial term has value one by the zero-index Stirling convention. Periodicity starts at source index one. The prime two is included and has a square count of one.",
+        "correspondence": {
+          "conclusion": "For each prime the square count is positive, is a period of the positive-index residue sequence, and is a lower bound for all its positive periods.",
+          "correspondence": "The finite range implements the inclusive summation bound. Casting the integer term to residues gives congruence, and the successor of the natural argument runs through exactly the positive source indices.",
+          "definitions": "The even-indexed Fubini term is the finite sum of factorials times second-kind Stirling numbers. The proposed period counts distinct nonzero square values in the prime field.",
+          "hypotheses": "The modulus is any natural prime. The sequence is defined from zero, and the period identities range over the positive indices.",
+          "reviewer": "site-review-4Kf4IrU8QDlyRDgkzxPeoEgjsRvJXAQB4N2GVNBu2_E",
+          "scope": "The formal target covers the exact prime-modulus period clause. The original entry also contains a general-modulus periodicity clause and a separate conjecture about common divisors of consecutive differences.",
+          "source_statement": "In his second conjecture in OEIS A249938, Federico Provvedi identifies the period length at each prime with the number of nonzero quadratic residues. His example at twenty-three specifies positive indices."
+        },
+        "dependencies": "The frozen proposition uses Mathlib definitions for factorial, Stirling numbers, finite sums, residue rings, cardinality and periodicity. The cited proof uses the fixed upstream theorem for the same prime-modulus clause.",
+        "domains": "The indices, prime moduli and shifts are natural numbers. The sequence takes integer values before reduction. The prime residue ring represents the field used in the square count.",
+        "evidence": {
+          "audit_sha256": "399214e796b7837020445882822ef6347029ffa5b681dc05104e4b6afe547d84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "548359322e18b837a57f693087eb13cd37c5db7355747b1e61e0ce645db93ac3"
+        },
+        "nonvacuity": "Two satisfies the prime hypothesis, and one is a nonzero square at every prime. The target requires its candidate to be a positive period and hence to attain the asserted lower bound.",
+        "preparer": "site-publication-e21c7dcdfd7912f2bd9d168f60c9c1060d710fd1",
+        "reviewer": "site-review-4Kf4IrU8QDlyRDgkzxPeoEgjsRvJXAQB4N2GVNBu2_E",
+        "source_sha256": "2351ea3543d06b7208f4e5f170da39e8c54f034d659dafe52e3748f790b036e6",
+        "target_digest": "929c329117c9fd48d826abd46b392e4072b267099382d88c72dfd301173a7d73"
+      },
       "source": {
         "authors": [
           "Federico Provvedi"
@@ -34,7 +58,7 @@
         "revision": "e21c7dcdfd7912f2bd9d168f60c9c1060d710fd1",
         "sha256": "2351ea3543d06b7208f4e5f170da39e8c54f034d659dafe52e3748f790b036e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "929c329117c9fd48d826abd46b392e4072b267099382d88c72dfd301173a7d73"
     }
   }
