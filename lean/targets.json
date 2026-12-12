@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $a(n)$ be the even-indexed Fubini numbers, defined by\n\n$$a(n)=\\sum_{k=0}^{2n}k!\\,S(2n,k),\\qquad n\\ge 0.$$\n\nHere $S(N,k)$ is the Stirling number of the second kind. For each prime $p$, let $L_p$ be the number of nonzero squares in $\\mathbb{F}_p$. Prove that $L_p$ is the least positive period of $(a(n)\\bmod p)_{n\\ge 1}$. That is, show that $L_p>0$, that $a(n+L_p)\\equiv a(n)\\pmod p$ for every $n\\ge 1$, and that $L_p\\le t$ for every positive integer $t$ satisfying $a(n+t)\\equiv a(n)\\pmod p$ for all $n\\ge 1$.",
           "title": "Provvedi’s conjecture on the least prime-modulus period of even-indexed Fubini numbers",
-          "value": "The conjecture identifies the exact period from the square classes in the prime field. For odd $p$ the asserted period is $(p-1)/2$, and for $p=2$ it is $1$."
+          "value": "The conjecture identifies the exact period by counting the nonzero squares in the prime field. For an odd prime, the period is half the number obtained by subtracting one from the prime. For the prime two, the period is one."
         },
         "zh": {
           "statement": "令 $a(n)$ 为偶数下标的富比尼数，其定义为\n\n$$a(n)=\\sum_{k=0}^{2n}k!\\,S(2n,k),\\qquad n\\ge 0.$$\n\n其中 $S(N,k)$ 为第二类斯特林数。对每个素数 $p$，令 $L_p$ 为 $\\mathbb{F}_p$ 中非零平方元的个数。证明 $L_p$ 是序列 $(a(n)\\bmod p)_{n\\ge 1}$ 的最小正周期。也就是说，证明 $L_p>0$，对所有 $n\\ge 1$ 都有 $a(n+L_p)\\equiv a(n)\\pmod p$，且对任意使所有 $n\\ge 1$ 都满足 $a(n+t)\\equiv a(n)\\pmod p$ 的正整数 $t$，都有 $L_p\\le t$。",
           "title": "普罗韦迪关于偶数下标富比尼数模素数的最小周期猜想",
-          "value": "这条猜想用素数域中的非零平方元个数给出确切周期。对奇素数 $p$，所断言的周期为 $(p-1)/2$；对 $p=2$，周期为 $1$。"
+          "value": "这条猜想用素数域中非零平方元的个数给出确切周期。对奇素数，周期为该素数减一后的一半。对素数二，周期为一。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "OEIS A249938, rev. 76, COMMENTS (%C), the prime-modulus clause of the second conjecture under “Conjectures from Federico Provvedi, Nov 07 2020,” and the example modulo 23 specifying positive indices. The finite definition is in FORMULA (%F).",
         "path": "README.md",
         "prior_credit": "Federico Provvedi posed the conjecture in the OEIS entry created by Paul D. Hanna. Trureturing gives a complete Lean proof of the prime-modulus claim at revision 5c944556f920f3b2806b458e82866ad0544e7b5b in D5.S1.Recurrence.Periodic.ProvvediEvenFubiniLeastPrimePeriod.result.",
-        "revision": "c7b371a704866b97d8d2c73250ec841b10ef2e16",
-        "sha256": "bba4125cf54534b49857ae8f9a5cade1fe30db99ae6bd3355d9fca187a9e062c"
+        "revision": "e21c7dcdfd7912f2bd9d168f60c9c1060d710fd1",
+        "sha256": "2351ea3543d06b7208f4e5f170da39e8c54f034d659dafe52e3748f790b036e6"
       },
       "state": "preparing",
       "target_digest": "929c329117c9fd48d826abd46b392e4072b267099382d88c72dfd301173a7d73"
